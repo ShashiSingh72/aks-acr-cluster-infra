@@ -70,6 +70,11 @@ This repository contains simple, modular **Terraform** code to set up **Azure Ku
    terraform -chdir=environments/dev destroy
    ```
 
+## CI/CD Workflows
+
+- **Terraform CI** (`.github/workflows/terraform-ci.yml`): Runs automatically on every push and pull request to `main`. Checks `terraform fmt` and runs `terraform init -backend=false` + `terraform validate` across `dev`, `qa`, and `prod`.
+- **Terraform Deploy** (`.github/workflows/terraform-deploy.yml`): Runs `terraform plan -out=tfplan` (and optional `apply tfplan`) via Azure OIDC login. Trigger it from the **Actions** tab after adding `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` secrets and enabling the remote `azurerm` backend in `providers.tf`.
+
 ## Notes
 
 - Remote state (`azurerm` backend) is included as a commented template in each environment's `providers.tf`.
