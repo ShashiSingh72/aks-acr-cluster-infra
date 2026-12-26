@@ -73,7 +73,7 @@ This repository contains simple, modular **Terraform** code to set up **Azure Ku
 ## CI/CD Workflows
 
 - **Terraform CI** (`.github/workflows/terraform-ci.yml`): Runs automatically on every push and pull request to `main`. Checks `terraform fmt` and runs `terraform init -backend=false` + `terraform validate` across `dev`, `qa`, and `prod`.
-- **Terraform Deploy** (`.github/workflows/terraform-deploy.yml`): Runs automatically against `dev` (`terraform plan -out=tfplan`) whenever changes under `environments/dev/**` or `modules/**` are pushed to `main`, and can be triggered manually from the **Actions** tab to `plan` or `apply` for `dev`, `qa`, or `prod`. Requires `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` secrets and the remote `azurerm` backend enabled in `providers.tf`.
+- **Terraform Deploy** (`.github/workflows/terraform-deploy.yml`): Runs automatically against `dev` (`terraform plan -out=tfplan` and `apply tfplan`) whenever changes under `environments/dev/**` or `modules/**` are pushed to `main`, and can be triggered manually from the **Actions** tab to `plan` or `apply` for `dev`, `qa`, or `prod`. Requires `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` secrets and the remote `azurerm` backend enabled in `providers.tf`.
 
 ## Notes
 
