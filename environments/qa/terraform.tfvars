@@ -8,8 +8,8 @@ common_tags = {
 
 resource_groups = {
   qa = {
-    name     = "rg-aks-acr-qa-eus"
-    location = "eastus"
+    name     = "rg-aks-acr-qa-cin"
+    location = "centralindia"
     tags = {
       component = "platform"
     }
@@ -28,17 +28,18 @@ acrs = {
 
 aks_clusters = {
   qa = {
-    name       = "aks-qa-eus-001"
+    name       = "aks-qa-cin-001"
     rg_key     = "qa"
-    dns_prefix = "aks-qa-eus-001"
+    dns_prefix = "aks-qa-cin-001"
     # Leave kubernetes_version unset to use the latest non-preview version via data source.
     sku_tier       = "Free"
     network_plugin = "azure"
     default_node_pool = {
       name                 = "system"
-      vm_size              = "Standard_D2s_v3"
-      node_count           = 2
-      auto_scaling_enabled = false
+      vm_size              = "Standard_D2s_v4"
+      auto_scaling_enabled = true
+      min_count            = 1
+      max_count            = 2
       os_disk_size_gb      = 30
     }
   }
